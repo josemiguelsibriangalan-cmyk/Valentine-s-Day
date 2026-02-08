@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Quieres ser mi San Valentín? ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&display=swap');
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Playfair Display', serif;
+  overflow: hidden;
+}
+
+/* Carta */
+.card {
+  background: #fff8f8;
+  width: 90%;
+  max-width: 900px;
+  padding: 40px;
+  border-radius: 25px;
+  display: flex;
+  gap: 30px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  animation: appear 2s ease;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: scale(0.8);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+/* Texto */
+.text {
+  width: 55%;
+  color: #6a040f;
+}
+
+.text h2 {
+  margin-top: 0;
+}
+
+.contador {
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+/* Árbol */
+.tree {
+  width: 45%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.heart-tree {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+
+.heart {
+  position: absolute;
+  color: #e63946;
+  animation: float 6s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-15px); opacity: 0.9; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Corazones flotando */
+.floating-heart {
+  position: absolute;
+  color: rgba(255,255,255,0.8);
+  font-size: 20px;
+  animation: rise 8s linear infinite;
+}
+
+@keyframes rise {
+  from { bottom: -20px; opacity: 1; }
+  to { bottom: 100%; opacity: 0; }
+}
+
+h3 {
+  margin-top: 30px;
+  font-size: 1.6rem;
+  color: #9d0208;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="text">
+    <h2>Para el amor de mi vida:</h2>
+    <p>
+      Si pudiera elegir un lugar seguro,<br>
+      sería a tu lado.<br><br>
+      Cuanto más tiempo estoy contigo,<br>
+      más te amo.
+    </p>
+
+    <p class="contador">
+      Mi amor por ti comenzó hace…<br>
+      <span id="time"></span>
+    </p>
+
+    <h3>¿Quieres ser mi San Valentín? ❤️</h3>
+    <p>Con todo mi amor,<br><strong>José Miguel</strong></p>
+  </div>
+
+  <div class="tree">
+    <div class="heart-tree" id="tree"></div>
+  </div>
+</div>
+
+<script>
+// ⏱️ CONTADOR DE TIEMPO (TU FECHA REAL)
+const startDate = new Date("2019-05-24T09:00:00");
+
+function updateTime() {
+  const now = new Date();
+  let diff = now - startDate;
+
+  let seconds = Math.floor(diff / 1000);
+  let minutes = Math.floor(seconds / 60);
+  let hours = Math.floor(minutes / 60);
+  let days = Math.floor(hours / 24);
+
+  hours %= 24;
+  minutes %= 60;
+  seconds %= 60;
+
+  document.getElementById("time").innerText =
+    `${days} días ${hours} horas ${minutes} minutos ${seconds} segundos`;
+}
+
+setInterval(updateTime, 1000);
+updateTime();
+
+// 🌳 CREAR ÁRBOL DE CORAZONES
+const tree = document.getElementById("tree");
+
+for (let i = 0; i < 45; i++) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 180 + "px";
+  heart.style.top = Math.random() * 180 + "px";
+  heart.style.fontSize = (12 + Math.random() * 18) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+  tree.appendChild(heart);
+}
+
+// 💕 CORAZONES FLOTANTES DE FONDO
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "floating-heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = (14 + Math.random() * 20) + "px";
+  document.body.appendChild(h);
+
+  setTimeout(() => h.remove(), 8000);
+}, 500);
+</script>
+
+</body>
+</html>
